@@ -2,7 +2,7 @@ import '../static/css/Home.css'
 import Fetch_otp from './Fetch_otp';
 import Togglable from './Togglable';
 
-const Home = ({ getOTPCode, OTP }) =>
+const Home = ({ getOTPCode, OTP, user }) =>
 {
     return (
         <div>
@@ -14,12 +14,14 @@ const Home = ({ getOTPCode, OTP }) =>
                     <h1 className='headline'>Kingfyscher Manufacturing</h1>
                     <p className='subHeadline'>Welcomes you</p>
                     <p className='intro'>Premium Digital Assets found within</p>
-                    <Togglable enableLabel="Get Connection Code" disableLabel="Close">
-                        <Fetch_otp
-                            getOTPCode={getOTPCode}
-                            OTP={OTP}
-                        />
-                    </Togglable>
+                    { user
+                        ? <Togglable enableLabel="Get Connection Code" disableLabel="Close">
+                            <Fetch_otp
+                                getOTPCode={getOTPCode}
+                                OTP={OTP}
+                            />
+                        </Togglable>
+                        : <></> }
                 </div>
             </div>
             <div className='cards'>

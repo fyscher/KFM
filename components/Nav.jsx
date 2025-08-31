@@ -1,15 +1,20 @@
 import '../static/css/Nav.css'
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
-const Nav = () =>
+
+const Nav = ({ user }) =>
 {
+    const location = useLocation()
+    const currentPath = location.pathname
+    const showLogin = currentPath === '/login' || user ? true : false
+
     return (
         <nav>
             <div>
                 <Link className='image' to='/'><img src='./static/images/logo.jpg' /></Link>
             </div>
             <div>
-                <Link className='login' to='/login'>Login</Link>
+                { showLogin ? '' : <Link className='login' to='/login'>Login</Link> }
             </div>
         </nav>
     )

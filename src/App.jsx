@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import '../static/css/App.css'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useNavigate } from 'react-router-dom'
 import Home from '../components/Home'
 import Nav from '../components/Nav'
 import Login from '../components/Login'
@@ -11,24 +11,17 @@ const App = () =>
 {
   const [OTP, setOTP] = useState({});
   const [user, setUser] = useState(null)
+  const navigate = useNavigate()
 
-  const base_url = "https://api.sandbox.upland.me/developers-api"
+  const base_url = "http://localhost:3001"
   
   const getOTPCode = async (e) =>
   {
     e.preventDefault();
 
-    const DevshopID = import.meta.env.VITE_DEVSHOPID;
-    const KFM_Password = import.meta.env.VITE_KFM_PASSWORD;
-    const encoded = btoa(`${DevshopID}:${KFM_Password}`)
-    const auth = 
-    {
-      'Accept': 'application/json',
-      'Authorization': `Basic ${encoded}`
-    }
-    const code = await axios.post(`${base_url}/auth/otp/init`, {}, { headers: auth })
-    
-    setOTP(code.data)
+    const res = await axios.post(`${base_url}/api/upland/otp`, {})
+    console.log('res: ', res)
+    setOTP(res.data)
   }
 
   const login = async userCreds =>
@@ -41,6 +34,8 @@ const App = () =>
         'loggedBlogUser', JSON.stringify(user)
       )
       setUser(user)
+      console.log(user)
+      navigate('/')
     }
     catch (exception)
     {
@@ -51,9 +46,9 @@ const App = () =>
 
   return (
       <div>
-        <Nav/>
+        <Nav user={user} />
         <Routes>
-          <Route path='/' element={<Home getOTPCode={getOTPCode} OTP={OTP} />}/>
+          <Route path='/' element={<Home getOTPCode={getOTPCode} OTP={OTP} user={user} />}/>
           <Route path='/login' element={<Login userCreds={login} />}/>
         </Routes>
       </div>
